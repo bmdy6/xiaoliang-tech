@@ -414,7 +414,7 @@ header nav a:hover::after,header nav a.on::after{transform:scaleX(1);transform-o
     </div></div>
     <div>
       <div class="cards" id="cards"></div>
-      <a class="more btn mono mag" href="https://github.com/bmdy6?tab=repositories">全部 30 个仓库 <i class="ar">→</i></a>
+      <a class="more btn mono mag" href="https://github.com/bmdy6?tab=repositories">全部 31 个仓库 <i class="ar">→</i></a>
     </div>
   </div>
 </section>
@@ -493,16 +493,16 @@ const BLOG = 'https://xiaoliang.tech/blog/', R = BLOG + 'books/';
 
 /* ---------- 数据 ---------- */
 const works = [
-  ['job-agent 求职 Agent','Agent','MCP · 15 个工具 · 38 个测试','对接四个招聘平台，按简历给岗位评分、写招呼语，每句都回指简历原文。448 个岗位批量评分，0 失败。','','',],
+  ['job-agent 求职 Agent','Agent','MCP · 40 个工具 · 959 个测试','对接 BOSS、智联、猎聘、51job 四个平台：采集岗位、按简历评分、写招呼语，你确认后才投递，再回原站核对回执。HR 回复会推送到 Telegram。','','job-agent-mcp'],
   ['StylePolish 润色','应用','macOS · Swift · v0.7.0','微信等输入框停笔就给润色建议，⌥Enter 采纳、不自动发送。本地规则和大模型双模式，常见错字学会后不再调模型。','sp-inline.webp','stylepolish'],
   ['Visionary 生图网站','应用','React · FastAPI · 全栈','文生图和参考图生图。生成前先冻结积分，成功才扣、失败自动释放；有充值审核和管理后台。','vis-home.webp','visionary'],
   ['精卫 jingwei','Agent','不依赖框架','从 ReAct 循环写起的通用 Agent：两层记忆，会话后自动复盘工具调用，把规则注入下次提示词。','jw.webp','jingwei'],
-  ['research-mcp','MCP','Python · 5 类来源','Agent 调一次就同时搜 GitHub、HN、B 站、掘金和全网，把代码讨论和视频字幕转成文字，回答附出处。','rm-hero.webp','research-mcp'],
+  ['research-mcp','MCP','Python · 59 个免费渠道','Agent 先看渠道目录，再按问题挑来源同时搜，范围从 GitHub、HN、B 站到知乎、京东、淘宝。能读完 PR 审查评论和 B 站文字稿，没读到的部分会写明。','rm-hero.webp','research-mcp'],
   ['knowledge-mcp','MCP','Markdown + Git','个人知识库，多个 Agent 同时写不互相覆盖。自建 40 题评测集，重排后 Recall@1 从 67.5% 到 80%。','km-hero.webp','knowledge-mcp'],
   ['repo-tutor','Agent','代码库课程','把陌生代码库变成新人课程：Flask 示例 348/348 节点覆盖，0 无效引用。','rt-lesson.webp','repo-tutor'],
   ['readme-from-code','技能','Agent 技能','按源码写 README，命令全部实跑，每句说法都能回到源码验证。','rfc.webp','skill-readme-from-code'],
   ['mac-doctor-mcp','MCP','macOS','让 AI 检查内存和存储给出清理计划，你确认才执行，可回滚。','md-hero.webp','mac-doctor-mcp'],
-  ['footage-mcp','MCP','视频素材','给视频找免费素材，先抽帧看内容再下载，记录授权。','fm.webp','footage-mcp'],
+  ['footage-mcp','MCP','视频素材 + 成片 · v0.2.0','给视频找免费素材，先抽帧看内容再下载，记录授权。再用 Remotion 写代码合成成片，口播视频能按文字稿剪。','fm.webp','footage-mcp'],
   ['知了 StudyBuddy','应用','微信日报','学习陪伴：孩子知道第一步做什么，家长在微信日报里看见学了什么。','sb-overview.webp','studybuddy'],
   ['agent-skills','技能','13 个技能','提交前复核、写 Issue、任务交接，日常开发反复在用。','as.webp','agent-skills'],
 ];
@@ -630,7 +630,7 @@ function heroScroll(){
 const cards = $('cards');
 cards.innerHTML = works.map(([n,k,m,d,img,repo],i) => `
   <a class="card rv" style="--d:${(i%2)*.1}s" data-k="${k}" ${repo ? `href="https://github.com/bmdy6/${repo}"` : 'aria-disabled="true"'}>
-    ${img ? `<div class="img"><img loading="lazy" src="${IMG}${img}" alt="${n} 截图"></div>` : `<div class="img stat"><b>448</b><span>个岗位批量评分 · 0 失败</span><em class="mono">仓库整理中，暂未公开</em></div>`}
+    ${img ? `<div class="img"><img loading="lazy" src="${IMG}${img}" alt="${n} 截图"></div>` : `<div class="img stat"><b>448</b><span>个岗位批量评分 · 0 失败</span><em class="mono">已开源 · job-agent-mcp</em></div>`}
     <div class="body"><span class="kind mono">${k} · ${m}</span><h3>${n}</h3><p>${d}</p></div>
   </a>`).join('');
 const post = $('post'), scene = $('scene'), signs = [...document.querySelectorAll('.sign')];
