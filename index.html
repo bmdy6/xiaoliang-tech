@@ -405,16 +405,16 @@ header nav a:hover::after,header nav a.on::after{transform:scaleX(1);transform-o
         <div class="mirror"><span>xiaoliang.tech</span></div>
         <a class="sign" data-k="应用" style="top:150px;--ry:-28deg">应用 <small>3</small></a>
         <a class="sign left" data-k="MCP" style="top:226px;--ry:22deg">MCP <small>4</small></a>
-        <a class="sign" data-k="Agent" style="top:302px;--ry:-12deg">Agent <small>3</small></a>
-        <a class="sign left blue" data-k="技能" style="top:378px;--ry:34deg">技能 <small>2</small></a>
-        <a class="sign" data-k="全部" style="top:454px;--ry:8deg">全部 <small>12</small></a>
+        <a class="sign" data-k="Agent" style="top:302px;--ry:-12deg">Agent <small>2</small></a>
+        <a class="sign left blue" data-k="技能" style="top:378px;--ry:34deg">技能 <small>1</small></a>
+        <a class="sign" data-k="全部" style="top:454px;--ry:8deg">全部 <small>10</small></a>
         <div class="lamp" id="lamp"><i class="r"></i><i class="y"></i><i class="g on"></i></div>
       </div>
       <span class="post-hint mono">拖动或移动鼠标转动路标</span>
     </div></div>
     <div>
       <div class="cards" id="cards"></div>
-      <a class="more btn mono mag" href="https://github.com/bmdy6?tab=repositories">全部 31 个仓库 <i class="ar">→</i></a>
+      <a class="more btn mono mag" href="https://github.com/bmdy6?tab=repositories">查看全部开源仓库 <i class="ar">→</i></a>
     </div>
   </div>
 </section>
@@ -493,18 +493,16 @@ const BLOG = 'https://xiaoliang.tech/blog/', R = BLOG + 'books/';
 
 /* ---------- 数据 ---------- */
 const works = [
-  ['job-agent 求职 Agent','Agent','MCP · 40 个工具 · 959 个测试','对接 BOSS、智联、猎聘、51job 四个平台：采集岗位、按简历评分、写招呼语，你确认后才投递，再回原站核对回执。HR 回复会推送到 Telegram。','','job-agent-mcp'],
+  ['job-agent 求职 Agent','Agent','MCP · 40 个工具 · 959 个测试','对接 BOSS、智联、猎聘、51job 四个平台：采集岗位、按简历评分、写招呼语，你确认后才投递，再回原站核对回执。HR 回复会推送到 Telegram。','','job-agent-mcp',['448','个岗位批量评分 · 0 失败','已开源 · job-agent-mcp']],
   ['StylePolish 润色','应用','macOS · Swift · v0.7.0','微信等输入框停笔就给润色建议，⌥Enter 采纳、不自动发送。本地规则和大模型双模式，常见错字学会后不再调模型。','sp-inline.webp','stylepolish'],
+  ['知音 zhiyin','应用','CLI · MCP · Skill · 236 个测试','内置 macOS 微信离线导出与知识库增量刷新，向 Agent 只读提供本机微信统计、原文与历史回复上下文，由 Agent 分析并起草回复。','','zhiyin',['236','项离线与同步测试 · 默认只读','已开源 · zhiyin']],
   ['Visionary 生图网站','应用','React · FastAPI · 全栈','文生图和参考图生图。生成前先冻结积分，成功才扣、失败自动释放；有充值审核和管理后台。','vis-home.webp','visionary'],
-  ['精卫 jingwei','Agent','不依赖框架','从 ReAct 循环写起的通用 Agent：两层记忆，会话后自动复盘工具调用，把规则注入下次提示词。','jw.webp','jingwei'],
   ['research-mcp','MCP','Python · 59 个免费渠道','Agent 先看渠道目录，再按问题挑来源同时搜，范围从 GitHub、HN、B 站到知乎、京东、淘宝。能读完 PR 审查评论和 B 站文字稿，没读到的部分会写明。','rm-hero.webp','research-mcp'],
   ['knowledge-mcp','MCP','Markdown + Git','个人知识库，多个 Agent 同时写不互相覆盖。自建 40 题评测集，重排后 Recall@1 从 67.5% 到 80%。','km-hero.webp','knowledge-mcp'],
   ['repo-tutor','Agent','代码库课程','把陌生代码库变成新人课程：Flask 示例 348/348 节点覆盖，0 无效引用。','rt-lesson.webp','repo-tutor'],
-  ['readme-from-code','技能','Agent 技能','按源码写 README，命令全部实跑，每句说法都能回到源码验证。','rfc.webp','skill-readme-from-code'],
   ['mac-doctor-mcp','MCP','macOS','让 AI 检查内存和存储给出清理计划，你确认才执行，可回滚。','md-hero.webp','mac-doctor-mcp'],
   ['footage-mcp','MCP','视频素材 + 成片 · v0.2.0','给视频找免费素材，先抽帧看内容再下载，记录授权。再用 Remotion 写代码合成成片，口播视频能按文字稿剪。','fm.webp','footage-mcp'],
-  ['知了 StudyBuddy','应用','微信日报','学习陪伴：孩子知道第一步做什么，家长在微信日报里看见学了什么。','sb-overview.webp','studybuddy'],
-  ['agent-skills','技能','13 个技能','提交前复核、写 Issue、任务交接，日常开发反复在用。','as.webp','agent-skills'],
+  ['agent-skills','技能','17 个技能','提交前复核、写 Issue、读代码写 README、设计规范提取、中文文风润色与任务交接，日常开发反复在用。','as.webp','agent-skills'],
 ];
 let books = [   // 兜底数据；加载时用博客的 books.json 覆盖，只维护博客一份
   ['ai-agent','AI Agent 学习','#B8391F','#FBF0E4',['Agent 核心循环、任务目标与停止条件','意图路由、工具选择与失败降级','Tool、Skill、MCP 与执行安全','Prompt、模型调用与结果可信度','Context、Memory 与 RAG 检索','Agent 服务化、多入口与多 Agent 协作','Agent 可观测性、评估与真实验收','Agent 自进化、经验晋升与成本','源码阅读、DAG、Worker 与 Handler']],
@@ -628,9 +626,9 @@ function heroScroll(){
 
 /* ---------- 作品：路标 ---------- */
 const cards = $('cards');
-cards.innerHTML = works.map(([n,k,m,d,img,repo],i) => `
+cards.innerHTML = works.map(([n,k,m,d,img,repo,stat],i) => `
   <a class="card rv" style="--d:${(i%2)*.1}s" data-k="${k}" ${repo ? `href="https://github.com/bmdy6/${repo}"` : 'aria-disabled="true"'}>
-    ${img ? `<div class="img"><img loading="lazy" src="${IMG}${img}" alt="${n} 截图"></div>` : `<div class="img stat"><b>448</b><span>个岗位批量评分 · 0 失败</span><em class="mono">已开源 · job-agent-mcp</em></div>`}
+    ${img ? `<div class="img"><img loading="lazy" src="${IMG}${img}" alt="${n} 截图"></div>` : `<div class="img stat"><b>${stat?.[0]||''}</b><span>${stat?.[1]||''}</span><em class="mono">${stat?.[2]||''}</em></div>`}
     <div class="body"><span class="kind mono">${k} · ${m}</span><h3>${n}</h3><p>${d}</p></div>
   </a>`).join('');
 const post = $('post'), scene = $('scene'), signs = [...document.querySelectorAll('.sign')];
